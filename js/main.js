@@ -62,10 +62,12 @@ function cardTemplate(article, idx) {
 function bannerInlineTemplate() {
   return `
     <a href="#" class="block col-span-full">
-      <img src="./images/banner-inline.svg" alt="Реклама Альфа-Банка" class="w-full h-32 object-cover rounded-2xl border border-slate-200 shadow-sm" />
+      <img data-src-svg="./images/banner-inline.svg" data-png-width="1600" data-png-height="300" alt="Реклама Альфа-Банка" class="banner-to-png w-full h-32 object-cover rounded-2xl border border-slate-200 shadow-sm" />
     </a>
   `;
 }
+
+import { hydrateBannerImgs } from './banner-png.js';
 
 function renderGrid(list) {
   newsGrid.innerHTML = '';
@@ -81,6 +83,8 @@ function renderGrid(list) {
     parts.push(cardTemplate(a, i));
   });
   newsGrid.innerHTML = parts.join('');
+  // Ensure inline banner is hydrated to PNG as well
+  hydrateBannerImgs();
 
   // attach card click to open modal
   [...newsGrid.querySelectorAll('article[data-idx]')].forEach(el => {

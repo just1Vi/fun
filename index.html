@@ -73,7 +73,7 @@
   <section class="bg-white border-b border-slate-200">
     <div class="mx-auto max-w-7xl px-4 md:px-6 py-4">
       <a href="#" class="block" aria-label="Реклама Альфа-Банка">
-        <img src="./images/banner-header.svg" alt="Альфа-Банк — Баннер" class="w-full h-28 md:h-32 lg:h-40 object-cover rounded-xl shadow glossy" />
+        <img id="bannerHeader" data-src-svg="./images/banner-header.svg" data-png-width="1600" data-png-height="400" alt="Альфа-Банк — Баннер" class="banner-to-png w-full h-28 md:h-32 lg:h-40 object-cover rounded-xl shadow glossy" />
       </a>
     </div>
   </section>
@@ -92,7 +92,7 @@
       <aside class="lg:col-span-3 hidden lg:block">
         <div class="sticky top-24">
           <a href="#" class="block" aria-label="Реклама Альфа-Банка">
-            <img src="./images/banner-side.svg" alt="Альфа-Банк — Вертикальный баннер" class="w-full h-[640px] object-cover rounded-xl shadow glossy" />
+            <img id="bannerSide" data-src-svg="./images/banner-side.svg" data-png-width="400" data-png-height="1200" alt="Альфа-Банк — Вертикальный баннер" class="banner-to-png w-full h-[640px] object-cover rounded-xl shadow glossy" />
           </a>
         </div>
       </aside>
@@ -124,6 +124,10 @@
     </div>
   </footer>
 
-  <script type="module" src="./js/main.js"></script>
+  <script type="module">
+    import { hydrateBannerImgs } from './js/banner-png.js';
+    import './js/main.js';
+    hydrateBannerImgs();
+  </script>
 </body>
 </html>
