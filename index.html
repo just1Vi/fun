@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PopStar — Новости знаменитостей и поп-культуры</title>
+  <meta name="description" content="Глянцевые новости о звёздах, кино, музыке, моде и скандалах. Онлайн-журнал PopStar." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23ff2d89'/><text x='50' y='60' font-size='60' text-anchor='middle' fill='white'>★</text></svg>">
+
+  <!-- TailwindCSS via CDN (works without local build) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            accentPink: '#ff2d89',
+            accentViolet: '#7c3aed',
+            accentGold: '#f59e0b',
+            ink: '#0f172a',
+            fog: '#f8fafc'
+          },
+          boxShadow: {
+            glossy: '0 10px 25px rgba(124,58,237,0.12), 0 2px 8px rgba(15,23,42,0.06)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-fog text-ink selection:bg-accentPink/20 selection:text-ink">
+  <!-- Top bar -->
+  <header class="sticky top-0 z-30 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="mx-auto max-w-7xl px-4 md:px-6">
+      <div class="flex items-center justify-between py-4">
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-accentPink to-accentViolet grid place-items-center text-white font-black">★</div>
+          <div>
+            <div class="text-2xl font-black tracking-tight leading-5">PopStar</div>
+            <div class="text-[11px] uppercase tracking-widest text-slate-500">Звёзды • Поп-культура • Тренды</div>
+          </div>
+        </a>
+        <nav class="hidden md:flex items-center gap-3">
+          <button data-category="Все" class="cat-btn active">Все</button>
+          <button data-category="Кино" class="cat-btn">Кино</button>
+          <button data-category="Музыка" class="cat-btn">Музыка</button>
+          <button data-category="Мода" class="cat-btn">Мода</button>
+          <button data-category="Скандалы" class="cat-btn">Скандалы</button>
+          <button data-category="Прочее" class="cat-btn">Прочее</button>
+        </nav>
+        <button id="mobileMenuBtn" class="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-sm">
+          <span class="i-tabler-category-2"></span>
+          Категории
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile filter panel -->
+  <div id="mobileFilters" class="md:hidden hidden border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 md:px-6 py-3 flex flex-wrap gap-2">
+      <button data-category="Все" class="cat-btn active">Все</button>
+      <button data-category="Кино" class="cat-btn">Кино</button>
+      <button data-category="Музыка" class="cat-btn">Музыка</button>
+      <button data-category="Мода" class="cat-btn">Мода</button>
+      <button data-category="Скандалы" class="cat-btn">Скандалы</button>
+      <button data-category="Прочее" class="cat-btn">Прочее</button>
+    </div>
+  </div>
+
+  <!-- Header banner -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="mx-auto max-w-7xl px-4 md:px-6 py-4">
+      <a href="#" class="block" aria-label="Реклама Альфа-Банка">
+        <img id="bannerHeader" data-src-svg="./images/banner-header.svg" data-png-width="1600" data-png-height="400" alt="Альфа-Банк — Баннер" class="banner-to-png w-full h-28 md:h-32 lg:h-40 object-cover rounded-xl shadow glossy" />
+      </a>
+    </div>
+  </section>
+
+  <!-- Main content -->
+  <main class="mx-auto max-w-7xl px-4 md:px-6 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- News Grid -->
+      <section class="lg:col-span-9" aria-live="polite">
+        <div id="newsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+        <div id="loading" class="text-center py-10 text-slate-500">Загрузка новостей…</div>
+        <div id="empty" class="hidden text-center py-10 text-slate-500">Для выбранной категории новостей нет.</div>
+      </section>
+
+      <!-- Right sidebar with vertical banner (hidden on small screens) -->
+      <aside class="lg:col-span-3 hidden lg:block">
+        <div class="sticky top-24">
+          <a href="#" class="block" aria-label="Реклама Альфа-Банка">
+            <img id="bannerSide" data-src-svg="./images/banner-side.svg" data-png-width="400" data-png-height="1200" alt="Альфа-Банк — Вертикальный баннер" class="banner-to-png w-full h-[640px] object-cover rounded-xl shadow glossy" />
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Article Modal -->
+  <div id="articleModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="modal"></div>
+    <div class="modal-dialog">
+      <button class="modal-close" data-close="modal" aria-label="Закрыть">×</button>
+      <article id="modalContent" class="space-y-6"></article>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox hidden">
+    <div class="lightbox-backdrop" data-close="lightbox"></div>
+    <button class="lightbox-btn prev" aria-label="Предыдущее">‹</button>
+    <img id="lightboxImage" alt="Фото" />
+    <button class="lightbox-btn next" aria-label="Следующее">›</button>
+    <button class="lightbox-close" data-close="lightbox" aria-label="Закрыть">×</button>
+  </div>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 md:px-6 py-10 text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>© 2025 PopStar. Все права защищены.</div>
+      <div>Реклама: Альфа-Банк</div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { hydrateBannerImgs } from './js/banner-png.js';
+    import './js/main.js';
+    hydrateBannerImgs();
+  </script>
+</body>
+</html>

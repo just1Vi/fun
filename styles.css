@@ -1,0 +1,48 @@
+/* Category buttons */
+.cat-btn {
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f0; /* slate-200 */
+  background: #ffffff;
+  color: #334155; /* slate-700 */
+  box-shadow: 0 1px 2px rgba(15,23,42,0.06);
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.cat-btn:hover { background: #f8fafc; /* fog */ }
+.cat-btn.active {
+  border-color: #ff2d89; /* accentPink */
+  color: #0f172a; /* ink */
+  background: rgba(255,45,137,0.10);
+}
+
+/* Shadow utility matching the glossy theme */
+.shadow.glossy { box-shadow: 0 10px 25px rgba(124,58,237,0.12), 0 2px 8px rgba(15,23,42,0.06); }
+
+/* Icons (using pure CSS fallback) */
+.i-tabler-category-2 { width: 1rem; height: 1rem; display: inline-block; border: 2px solid #64748b; border-radius: 3px; box-shadow: inset 0 0 0 2px #fff, 6px 0 0 -4px #64748b, 0 6px 0 -4px #64748b, 6px 6px 0 -4px #64748b; }
+
+/* Modal */
+.modal { position: fixed; inset: 0; display: grid; place-items: center; }
+.modal.hidden { display: none; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(2,6,23,0.55); backdrop-filter: blur(2px); }
+.modal-dialog { position: relative; width: min(100% - 1.5rem, 920px); max-height: calc(100% - 2rem); overflow: auto; background: #fff; border-radius: 1rem; box-shadow: 0 20px 60px rgba(2,6,23,.25); padding: 1.25rem; }
+.modal-close { position: absolute; top: .5rem; right: .5rem; width: 2rem; height: 2rem; border-radius: .5rem; border: 1px solid #e2e8f0; background: #fff; color: #0f172a; font-size: 1.25rem; line-height: 1; box-shadow: 0 2px 8px rgba(2,6,23,.08); }
+
+/* Lightbox */
+.lightbox { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(2,6,23,0.9); }
+.lightbox.hidden { display: none; }
+.lightbox img { max-width: 90vw; max-height: 84vh; border-radius: .75rem; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.lightbox-backdrop { position: absolute; inset: 0; }
+.lightbox-close { position: absolute; top: 1rem; right: 1rem; width: 2.25rem; height: 2.25rem; border-radius: .5rem; border: 1px solid #334155; background: rgba(2,6,23,.6); color: #fff; font-size: 1.25rem; }
+.lightbox-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 2.75rem; height: 2.75rem; border-radius: 9999px; background: rgba(2,6,23,.5); color: #fff; font-size: 1.5rem; border: 1px solid #334155; display: grid; place-items: center; }
+.lightbox-btn.prev { left: 1rem; }
+.lightbox-btn.next { right: 1rem; }
+
+/* Scroll shadow for modal content */
+.modal-dialog::-webkit-scrollbar { width: 10px; }
+.modal-dialog::-webkit-scrollbar-thumb { background: #c7d2fe; border-radius: 9999px; }
+
+/* Card gradient ring hover */
+.card-hover { position: relative; }
+.card-hover::after { content: ""; position: absolute; inset: -1px; border-radius: 1rem; background: radial-gradient(1200px 1200px at var(--mx, 0) var(--my, 0), rgba(124,58,237,0.25), transparent 40%); z-index: -1; opacity: 0; transition: opacity .25s ease; }
+.card-hover:hover::after { opacity: 1; }
