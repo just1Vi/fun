@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 1200">
+  <defs>
+    <linearGradient id="g2" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#ff2d89"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="1200" fill="url(#g2)"/>
+  <g fill="#fff" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="200" y="140" font-size="42" font-weight="900">Альфа‑Банк</text>
+    <text x="200" y="200" font-size="26">Вертикальный баннер</text>
+  </g>
+  <g fill="#fff" opacity="0.2">
+    <circle cx="320" cy="1000" r="120"/>
+    <circle cx="80" cy="920" r="70"/>
+    <circle cx="260" cy="820" r="40"/>
+  </g>
+</svg>
